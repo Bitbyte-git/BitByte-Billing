@@ -1,8 +1,16 @@
 import axios from 'axios';
 
-const defaultBaseUrl = window.location.hostname === 'localhost'
-  ? 'http://localhost:5000/api'
-  : 'https://bitbyte-server.onrender.com/api';
+
+// VPN Proxy Adding
+const hostname = window.location.hostname;
+
+const defaultBaseUrl =
+  hostname === 'localhost'
+    ? 'http://localhost:5000/api'
+    : hostname === '100.117.72.102'
+      ? 'http://100.117.72.102:3000/api'
+      : 'https://bitbyte-server.onrender.com/api';
+
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || defaultBaseUrl
